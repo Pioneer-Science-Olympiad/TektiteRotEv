@@ -215,9 +215,9 @@ bool RotEv::stopButtonPressed() { return digitalRead(STOP) == LOW; }
 bool RotEv::goButtonPressed() { return digitalRead(GO) == LOW; }
 
 float RotEv::enc1Angle() { return enc1.readAngleRadians(); }
-float RotEv::enc2Angle() { return enc2.readAngleRadians(); }
+float RotEv::enc2Angle() { return (-1) * enc2.readAngleRadians(); }
 float RotEv::enc1AngleDegrees() { return enc1.readAngleDegrees(); }
-float RotEv::enc2AngleDegrees() { return enc2.readAngleDegrees(); }
+float RotEv::enc2AngleDegrees() { return (-1) *enc2.readAngleDegrees(); }
 
 void RotEv::servoDetach() { this->servo.detach(); }
 // Write angle in degrees
