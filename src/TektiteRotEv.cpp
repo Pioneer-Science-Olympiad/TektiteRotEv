@@ -157,16 +157,16 @@ void RotEv::begin() {
   delay(10);
 }
 
-float RotEv::readYawRateDegrees() {
+double RotEv::readYawRateDegrees() {
   this->mpu.readSensor();
   return this->mpu.getGyroZ();
 }
-float RotEv::readYawRate() {
+double RotEv::readYawRate() {
   this->mpu.readSensor();
   return this->mpu.getGyroZ() * DEG_TO_RAD;
 }
 
-void RotEv::ledWrite(float r, float g, float b) {
+void RotEv::ledWrite(double r, double g, double b) {
   analogWrite(LEDR, (uint16_t)(r * 65535.0f));
   analogWrite(LEDG, (uint16_t)(g * 65535.0f));
   analogWrite(LEDB, (uint16_t)(b * 65535.0f));
@@ -182,46 +182,46 @@ void RotEv::motorEnable(bool enable) {
   }
 }
 
-void RotEv::motorWrite1(float speed) {
+void RotEv::motorWrite1(double speed) {
   digitalWrite(DRV1_PH, speed >= 0.0f ? HIGH : LOW);
   analogWrite(DRV1_EN, (uint16_t)(fabsf(speed) * 65535.0f));
 }
 
-void RotEv::motorWrite2(float speed) {
+void RotEv::motorWrite2(double speed) {
   digitalWrite(DRV2_PH, speed >= 0.0f ? HIGH : LOW);
   analogWrite(DRV2_EN, (uint16_t)(fabsf(speed) * 65535.0f));
 }
 
-float RotEv::getVoltage() {
+double RotEv::getVoltage() {
   // 18kohm R1 5.1kohm R2
   int raw = analogRead(VBUS);
-  float voltage = ((float)raw * 3.3f / 4096.0f) * (18.0f + 5.1f) / 5.1f;
+  double voltage = ((double)raw * 3.3f / 4096.0f) * (18.0f + 5.1f) / 5.1f;
   return voltage;
 }
 
-float RotEv::motorCurr1() {
+double RotEv::motorCurr1() {
   int raw = analogRead(DRV1_CURR);
-  float voltage = (float)raw * 3.3f / 4096.0f;
+  double voltage = (double)raw * 3.3f / 4096.0f;
   return voltage / 680.0f * 1100.0f;  // 680-ohm resistor, 1100 gain
 }
 
-float RotEv::motorCurr2() {
+double RotEv::motorCurr2() {
   int raw = analogRead(DRV2_CURR);
-  float voltage = (float)raw * 3.3f / 4096.0f;
+  double voltage = (double)raw * 3.3f / 4096.0f;
   return voltage / 680.0f * 1100.0f;  // 680-ohm resistor, 1100 gain
 }
 
 bool RotEv::stopButtonPressed() { return digitalRead(STOP) == LOW; }
 bool RotEv::goButtonPressed() { return digitalRead(GO) == LOW; }
 
-float RotEv::enc1Angle() { return enc1.readAngleRadians(); }
-float RotEv::enc2Angle() { return (-1) * enc2.readAngleRadians(); }
-float RotEv::enc1AngleDegrees() { return enc1.readAngleDegrees(); }
-float RotEv::enc2AngleDegrees() { return (-1) *enc2.readAngleDegrees(); }
+double RotEv::enc1Angle() { return enc1.readAngleRadians(); }
+double RotEv::enc2Angle() { return (-1) * enc2.readAngleRadians(); }
+double RotEv::enc1AngleDegrees() { return enc1.readAngleDegrees(); }
+double RotEv::enc2AngleDegrees() { return (-1) *enc2.readAngleDegrees(); }
 
 void RotEv::servoDetach() { this->servo.detach(); }
 // Write angle in degrees
-void RotEv::servoWrite(float angleDeg) {
+void RotEv::servoWrite(double angleDeg) {
   if (!this->servo.attached()) {
     this->servo.attach(SERVO);
   }

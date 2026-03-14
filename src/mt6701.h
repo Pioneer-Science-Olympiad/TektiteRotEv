@@ -67,20 +67,20 @@ class MT6701 {
    * @brief Reads the angle and converts it to degrees.
    * * @return The angle in degrees (0.0 to 360.0).
    */
-  float readAngleDegrees() {
+  double readAngleDegrees() {
     uint16_t angle_raw = readAngleRaw();
     // The 14-bit value ranges from 0 to 16383.
     // 16384 is 2^14.
-    return ((float)angle_raw / 16384.0f) * 360.0f;
+    return ((double)angle_raw / 16384.0f) * 360.0f;
   }
 
   /**
    * @brief Reads the angle and converts it to radians.
    * * @return The angle in radians (0.0 to 2*PI).
    */
-  float readAngleRadians() {
+  double readAngleRadians() {
     uint16_t angle_raw = readAngleRaw();
-    return ((float)angle_raw / 16384.0f) * 2.0f * PI;
+    return ((double)angle_raw / 16384.0f) * 2.0f * PI;
   }
 
  private:

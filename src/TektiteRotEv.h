@@ -13,23 +13,23 @@ class RotEv {
   RotEv();
 
   void begin();
-  void ledWrite(float r, float g, float b);
-  float readYawRate();
-  float readYawRateDegrees();
+  void ledWrite(double r, double g, double b);
+  double readYawRate();
+  double readYawRateDegrees();
   void motorEnable(bool enable);
-  void motorWrite1(float speed);
-  void motorWrite2(float speed);
-  float motorCurr1();
-  float motorCurr2();
-  float getVoltage();
+  void motorWrite1(double speed);
+  void motorWrite2(double speed);
+  double motorCurr1();
+  double motorCurr2();
+  double getVoltage();
   bool stopButtonPressed();
   bool goButtonPressed();
-  float enc1Angle();
-  float enc2Angle();
-  float enc1AngleDegrees();
-  float enc2AngleDegrees();
+  double enc1Angle();
+  double enc2Angle();
+  double enc1AngleDegrees();
+  double enc2AngleDegrees();
   void servoDetach();
-  void servoWrite(float angle);
+  void servoWrite(double angle);
 
  private:
   Mpu6500 mpu;
